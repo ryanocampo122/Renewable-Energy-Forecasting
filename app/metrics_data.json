@@ -1,0 +1,62 @@
+{
+  "Random Forest": {
+    "hyperparameters": {
+      "n_estimators": 100
+    },
+    "metrics": {
+      "R-squared": 0.9793508257396834,
+      "RMSE": 74.59899380247637,
+      "MAE": 48.80216965345322
+    },
+    "plot_data": {
+      "image_path": "../figures/random_forest.png"
+    }
+  },
+  "XGBoost": {
+    "hyperparameters": {
+      "n_estimators": 100
+    },
+    "metrics": {
+      "R-squared": 0.9782941163851118,
+      "RMSE": 76.48395900765755,
+      "MAE": 48.75088971433158
+    },
+    "plot_data": {
+      "image_path": "../figures/xgboost.png"
+    }
+  },
+  "Random Forest (GA)": {
+    "hyperparameters": {
+      "n_estimators": 50,
+      "max_depth": 10,
+      "min_samples_split": 10,
+      "min_samples_leaf": 4
+    },
+    "metrics": {
+      "R-squared": 0.9812063391407851,
+      "RMSE": 71.16841894868502,
+      "MAE": 46.428528530244286
+    },
+    "plot_data": {
+      "image_path": "../figures/random_forest_ga.png"
+    }
+  },
+  "XGBoost (GA)": {
+    "hyperparameters": {
+      "n_estimators": 50,
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "gamma": 0
+    },
+    "metrics": {
+      "R-squared": 0.9786307863226071,
+      "RMSE": 75.88848727738163,
+      "MAE": 52.486299009349025
+    },
+    "plot_data": {
+      "image_path": "../figures/xgboost_ga.png"
+    }
+  }
+}
