@@ -2,13 +2,13 @@
 
 A machine learning model that predicts how much power a wind turbine makes from wind speed, wind direction and temperature, with a desktop app for people who don't code. From a 2025 undergraduate research project at the University of Saskatchewan.
 
-[Project summary on my portfolio](https://ryanocampo122.github.io/Portfolio/energy.html)
+[Project summary, with animations of the algorithms](https://ryanocampo122.github.io/Portfolio/energy.html)
 
 Funded by the **Collaborative Energy, Minerals and Society Research Award (CEMSRA), 2025**, through the Global Institute for Energy, Minerals and Society (GIEMS). Supervised by Dr. Varuni Jayasooriya (University of Saskatchewan) and Dr. Jacob Muthu (University of Regina).
 
-![Weather goes through a genetic search into a Random Forest, which gives the predicted power](figures/pipeline.png)
+![Weather goes through a genetic algorithm into a Random Forest, which gives the predicted power](figures/pipeline.png)
 
-## The model
+## Random Forest model
 
 A **Random Forest** with 50 decision trees. Each tree learns simple rules from the weather, and the prediction is the average of all the trees.
 
@@ -22,7 +22,7 @@ A **Random Forest** with 50 decision trees. Each tree learns simple rules from t
 | Average error (MAE) | **46.4 kW**, on a turbine with a peak of about 1,780 kW |
 | Settings | 50 trees, maximum depth 10, at least 10 rows to split and 4 per leaf |
 
-![Left: real power by wind speed. Right: the model's predictions for the same readings](figures/real_and_predicted.png)
+![Left: real power by wind speed. Right: Random Forest predictions for the same readings](figures/real_and_predicted.png)
 
 The trained model is included, in [`model/wind_power_model.joblib`](model), so you can use it without the data or any training:
 
@@ -47,10 +47,10 @@ It trains on the first 60% of the data and is scored on the next 20%. It never s
 
 | Model | R² | MAE (kW) |
 |---|---|---|
-| **Random Forest, genetic search** (saved model) | **0.981** | **46.4** |
+| **Random Forest, genetic algorithm** (saved model) | **0.981** | **46.4** |
 | Random Forest | 0.979 | 48.8 |
 | XGBoost | 0.978 | 48.8 |
-| XGBoost, genetic search | 0.979 | 52.5 |
+| XGBoost, genetic algorithm | 0.979 | 52.5 |
 
 The genetic search helped Random Forest slightly and did not help XGBoost. With only three inputs, the default settings already work well. Wind speed does almost all of the work (99% of the model's feature importance).
 
