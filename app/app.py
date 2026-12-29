@@ -211,7 +211,7 @@ class App(ctk.CTk):
     def browse_file(self):
         """Opens a file dialog to select CSV or XLSX files and loads them."""
         file_path = filedialog.askopenfilename(
-            filetypes=[("Excel files", "*.xlsx"), ("CSV files", "*.csv"), ("All files", "*.*")]
+            filetypes=[("Data files", "*.csv *.xlsx"), ("All files", "*.*")]
         )
         if file_path:
             self.file_path_entry.delete(0, ctk.END)
@@ -733,7 +733,15 @@ class App(ctk.CTk):
 
             abbreviated_labels = [abbreviate_label(f) for f in sorted_features]
             
-            self.pie_chart_ax.pie(sorted_importances, labels=abbreviated_labels, autopct='%1.1f%%', startangle=90, textprops={'fontsize': 7})
+            # Slices under 5% get no label (they would overlap), their numbers are in the list above
+            for i in range(len(abbreviated_labels)):
+                if sorted_importances[i] < 0.05:
+                    abbreviated_labels[i] = ""
+
+            def show_percentage(percentage):
+                return f"{percentage:.1f}%" if percentage >= 5 else ""
+
+            self.pie_chart_ax.pie(sorted_importances, labels=abbreviated_labels, autopct=show_percentage, startangle=90, textprops={'fontsize': 7})
             self.pie_chart_ax.set_title("Feature Importance Pie Chart", fontsize=10, pad=5)
             self.pie_chart_ax.axis('equal') 
             

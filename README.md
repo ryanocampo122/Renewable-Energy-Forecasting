@@ -104,6 +104,8 @@ The data is not copied here. See [`data/README.md`](data/README.md) to download 
 
 ## Run it
 
+You need Python 3.12 or newer, and the data file from [`data/README.md`](data/README.md).
+
 ```bash
 pip install -r requirements.txt
 
